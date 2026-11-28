@@ -1,29 +1,38 @@
 [package]
-edition = "2018"
+edition = "2024"
 name = "fdk"
-version = "0.2.0"
-authors = ["Dario Domizioli <dario.domizioli@gmail.com>", "Gaurav Saini <hello@gauravsaini.dev>"]
+version = "0.3.0"
+authors = ["Dario Domizioli <dario.domizioli@gmail.com>", "Gaurav Saini <hello@gaurav.dev>"]
 description = "Function Development Kit for the Fn Project serverless platform"
 repository = "https://github.com/fnproject/fdk-rust"
 keywords = ["Fn", "serverless", "FaaS"]
-categories = ["web-programming", "development-tools"]
+categories = ["web-programming", "development-tools", "serverless", "oracle-cloud"]
 license = "Apache-2.0"
+build = "src/build.rs"
 
 [badges]
 maintenance = { status = "experimental" }
 
+[features]
+default = []
+macros = ["dep:fdk-macros"]
+
 [dependencies]
-hyper = { version = "0.14", features = ["full"] }
-tokio = { version = "1.6", features = ["net"] }
-futures = "0.3"
-object-pool = "0.5"
-lazy_static = "1"
-url = "2"
-serde = "1" 
-serde_json = "1" 
-serde_yaml = "0.8"
-serde-xml-rs = "0.4"
-serde_plain = "0.3"
-serde_urlencoded = "0.7"
-clap = "2"
-thiserror = "1"
+fdk-macros = { path = "macros", optional = true }
+hyper = { version = "0.14.32", features = ["full"] }
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
+futures = "0.3.34"
+object-pool = "0.5.4"
+lazy_static = "1.5.1"
+url = "2.5.9"
+serde = "1.0.229"
+serde_json = "1.0.154"
+serde_yaml = "0.8.26"
+serde-xml-rs = "0.4.1"
+serde_plain = "0.3.0"
+serde_urlencoded = "0.7.1"
+clap = "2.34.0"
+thiserror = "1.0.69"
+
+[build-dependencies]
+built = "0.5.2"
