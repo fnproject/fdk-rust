@@ -5,7 +5,7 @@ jobs:
       - auth:
           password: $DOCKER_PASS
           username: $DOCKER_USER
-        image: circleci/rust:1.53
+        image: circleci/rust:1.100
     working_directory: ~/fdk-rust
     steps:
       - checkout
@@ -17,7 +17,7 @@ jobs:
       - auth:
           password: $DOCKER_PASS
           username: $DOCKER_USER
-        image: circleci/rust:1.53
+        image: circleci/rust:1.100
     working_directory: ~/fdk-rust
     steps:
       - checkout
@@ -29,7 +29,7 @@ jobs:
       - auth:
           password: $DOCKER_PASS
           username: $DOCKER_USER
-        image: circleci/rust:1.53
+        image: circleci/rust:1.100
     working_directory: ~/fdk-rust
     steps:
       - add_ssh_keys:
@@ -55,7 +55,7 @@ jobs:
               pushd images/init && docker build -t fnproject/rust:init . && popd && docker push fnproject/rust:init
 
               ./release.sh
-              ./build_image.sh 1.53
+              ./build_image.sh 1.100
               ./release_images.sh
             fi
 

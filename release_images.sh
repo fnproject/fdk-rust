@@ -19,6 +19,6 @@
 user="fnproject"
 image="rust"
 
-rust153="1.53"
-docker push ${user}/${image}:${rust153}
-docker push ${user}/${image}:${rust153}-dev
+rust1100="1.100"
+docker push ${user}/${image}:${rust1100}
+docker push ${user}/${image}:${rust1100}-dev

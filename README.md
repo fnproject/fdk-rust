@@ -23,33 +23,21 @@ for the function. It is then possible to specify a dependency as usual.
 
 ```toml
 [dependencies]
-fdk = ">=0.2.0"
+fdk = { version = ">=0.3.0", features = ["macros"] }
 ```
 
 # Examples
 
-This is a simple function which greets the name provided as input. This code was generated using the above mentioned boilerplate code command.
+This macro-based function greets the name provided as input. This code was generated using the above-mentioned boilerplate command.
 
 ```rust
-use fdk::{Function, FunctionError, RuntimeContext};
-use tokio; // Tokio for handling future.
+use fdk::{fdk_fn, Result, RuntimeContext};
 
-#[tokio::main]
-async fn main() -> Result<(), FunctionError> {
-    if let Err(e) = Function::run(|_: &mut RuntimeContext, i: String| {
-        Ok(format!(
-            "Hello {}!",
-            if i.is_empty() {
-                "world"
-            } else {
-                i.trim_end_matches("\n")
-            }
-        ))
-    })
-    .await
-    {
-        eprintln!("{}", e);
-    }
-    Ok(())
+#[fdk_fn]
+fn hello(_: &mut RuntimeContext, name: String) -> Result<String> {
+    let name = name.trim();
+    let name = if name.is_empty() { "world" } else { name };
+
+    Ok(format!("Hello, {name}!"))
 }
 ```

@@ -19,7 +19,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! fdk = ">=0.2.0"
+//! fdk = ">=0.3.0"
 //! ```
 //!
 //! # Examples
@@ -27,26 +27,13 @@
 //! This is a simple function which greets the name provided as input.
 //!
 //! ```rust,ignore
-//! use fdk::{Function, FunctionError, RuntimeContext, Result};
-//! use tokio; // Tokio for handling future.
+//! use fdk::{fdk_fn, Result, RuntimeContext};
 //!
-//! #[tokio::main]
-//! async fn main() -> Result<()> {
-//!     if let Err(e) = Function::run(|_: &mut RuntimeContext, i: String| {
-//!         Ok(format!(
-//!             "Hello {}!",
-//!             if i.is_empty() {
-//!                 "world"
-//!             } else {
-//!                 i.trim_end_matches("\n")
-//!             }
-//!         ))
-//!     })
-//!     .await
-//!     {
-//!         eprintln!("{}", e);
-//!     }
-//!     Ok(())
+//! #[fdk_fn]
+//! fn hello(_: &mut RuntimeContext, name: String) -> Result<String> {
+//!     let name = name.trim();
+//!     let name = if name.is_empty() { "world" } else { name };
+//!     Ok(format!("Hello, {name}!"))
 //! }
 //! ```
 
@@ -77,3 +64,5 @@ pub use coercions::{InputCoercible, OutputCoercible};
 pub use context::RuntimeContext;
 pub use errors::FunctionError;
 pub use function::{Function, Result};
+#[cfg(feature = "macros")]
+pub use fdk_macros::fdk_fn;
